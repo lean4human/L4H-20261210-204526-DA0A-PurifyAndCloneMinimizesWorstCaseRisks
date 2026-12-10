@@ -24,6 +24,30 @@
           "value": "猜想把两个量子信道的复合与所有输出具有全对称支撑的信道作比较，询问输出份数多于输入份数时，这个复合信道能否使联合输出和单站点的最坏情形失真均达到最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "The range n<m includes n=1,m=2 and excludes the m≤n known regime. For r≥d the rank constraint admits every density state on the system.",
+        "correspondence": {
+          "conclusion": "For each of the two worst-case squared-infidelity functionals, the benchmark risk is asserted to be at most the risk of every competitor.",
+          "correspondence": "The rank and partial trace encode (S34), the invariant orbit hull and finite Werner formula encode (S35) and (S37c)–(S38), and EReal infima and suprema encode (7), (S12) and (S13).",
+          "definitions": "The target uses rank-bounded density states, all pure extensions with fixed environment marginal, their tensor-power convex hulls, and the random-purification orbit average followed by Werner cloning.",
+          "hypotheses": "The dimensions and input count are positive and the number of outputs exceeds the number of inputs. Competitors are CPTP with support in the symmetric output subspace on all permitted inputs.",
+          "reviewer": "site-review-OAuYersQq_akI1mIkZ3mKagIJX8Snl8J7payaYd0cbA",
+          "scope": "Equations (S12)–(S13) and Theorem S3.1 support making the two worst-case infidelity criteria explicit. The original conjecture uses unqualified optimality. The separate prior-dependent (8) supplies context for average risk.",
+          "source_statement": "The unnumbered conjecture of arXiv:2605.21457v2 is the sentence after (S35) in §S3 A, at the break between PDF pages 14 and 15, asserting optimality for m>n."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the channel and loss encodings locally. Its interpretation uses finite-dimensional Choi correspondence, Haar averaging, and the symmetric-tensor form of the Werner cloner.",
+        "domains": "The system and environment bases have sizes d and r. The input has n copies of the system. Each of the m output sites retains the system and environment.",
+        "evidence": {
+          "audit_sha256": "17f76450aca57e3131b582c4115ae97435dc3d3f29f1fa9edfbd1cc1aa48ef58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af4ec213b352050c00c4e661c80c928b940b89c0e5bc224e6a24a3de853d7f55"
+        },
+        "nonvacuity": "A pure density is available for every positive d. Every allowed input has a purification, every orbit has its Haar average, and a symmetric replacement channel witnesses admissibility.",
+        "preparer": "site-publication-6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
+        "reviewer": "site-review-OAuYersQq_akI1mIkZ3mKagIJX8Snl8J7payaYd0cbA",
+        "source_sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc",
+        "target_digest": "b83e4520edec611a545eb4cbf2702aa9a4c893476936ed1ef225462537e78568"
+      },
       "source": {
         "authors": [
           "Zhaoyi Li",
@@ -37,7 +61,7 @@
         "revision": "6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
         "sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b83e4520edec611a545eb4cbf2702aa9a4c893476936ed1ef225462537e78568"
     }
   }
