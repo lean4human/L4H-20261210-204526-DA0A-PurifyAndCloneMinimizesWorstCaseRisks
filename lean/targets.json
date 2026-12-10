@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204526-DA0A-PurifyAndCloneMinimizesWorstCaseRisks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "“This channel is optimal for $m\\le n$ (see Ref. [S2]), and we conjecture that it is also optimal for $m>n$.”\n\nFix positive integers $d,r,n,m$ with $n<m$. Write $A=\\mathbb C^d$, $E=\\mathbb C^r$, and $H=A\\otimes E$. Let $X_{d,r}$ be the density operators on $A$ of rank at most $r$. For $\\rho\\in X_{d,r}$, let $\\mathcal P(\\rho)$ be the pure density operators on $H$ with environment partial trace $\\rho$. The joint target set is $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$.\n\nFor a channel $\\Phi$, let $\\Xi_i^\\Phi(\\rho)$ denote the marginal on the full $i$-th site $H$ of $\\Phi(\\rho^{\\otimes n})$. The two worst-case infidelity risks are\n$$\n\\begin{aligned}\nF(\\gamma,\\sigma)\n  &=\\left(\\operatorname{Tr}\\sqrt{\\sqrt{\\gamma}\\,\\sigma\\,\\sqrt{\\gamma}}\\right)^2,\\\\\nR_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\\nR_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].\n\\end{aligned}\n$$\n\nLet $S_m$ be the orthogonal projector onto $\\operatorname{Sym}^m(H)$. Equation (S35) first applies random purification and then Werner's cloner. For any $\\psi\\in\\mathcal P(\\rho)$, with normalized Haar measure $dU$, it acts on the permitted inputs by\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\\n\\Phi_{\\mathrm{PC}}(\\rho^{\\otimes n})\n  &=\\frac{\\binom{dr+n-1}{n}}{\\binom{dr+m-1}{m}}\\,\n       S_m\\bigl(Q_n(\\rho)\\otimes I_{H^{\\otimes(m-n)}}\\bigr)S_m .\n\\end{aligned}\n$$\n\nFor all such $d,r,n,m$ and every admissible $\\Phi$, does purify-and-clone minimize the all-site worst-case infidelity risk? Does it minimize the one-site worst-case infidelity risk?\n$$\nR_{\\mathrm{all}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{all}}(\\Phi)\n\\qquad\\text{and}\\qquad\nR_{\\mathrm{one}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{one}}(\\Phi).\n$$",
+          "title": "Li–Theil–Harrow–Chuang conjecture on purify-and-clone optimality",
+          "value": "The conjecture compares a concrete composition of two quantum channels against every channel with totally symmetric output. It asks whether the composition minimizes worst-case infidelity on the joint output and on a single output site when there are more outputs than inputs."
+        },
+        "zh": {
+          "statement": "原文猜想译为「当 $m\\le n$ 时，此信道是最优的（见参考文献 [S2]），我们猜想当 $m>n$ 时它也最优。」\n\n设 $d,r,n,m$ 为正整数，且 $n<m$。记 $A=\\mathbb C^d$、$E=\\mathbb C^r$、$H=A\\otimes E$。令 $X_{d,r}$ 为 $A$ 上秩至多为 $r$ 的密度算子的集合。对 $\\rho\\in X_{d,r}$，记 $\\mathcal P(\\rho)$ 为 $H$ 上所有对环境取偏迹后等于 $\\rho$ 的纯态密度算子。联合目标集为 $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$。\n\n对信道 $\\Phi$，记 $\\Xi_i^\\Phi(\\rho)$ 为 $\\Phi(\\rho^{\\otimes n})$ 在第 $i$ 个完整站点 $H$ 上的边缘态。用下式定义两种最坏情形失真风险。\n$$\n\\begin{aligned}\nF(\\gamma,\\sigma)\n  &=\\left(\\operatorname{Tr}\\sqrt{\\sqrt{\\gamma}\\,\\sigma\\,\\sqrt{\\gamma}}\\right)^2,\\\\\nR_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\\nR_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].\n\\end{aligned}\n$$\n\n令 $S_m$ 为到 $\\operatorname{Sym}^m(H)$ 的正交投影。式（S35）先实施随机纯化，再施加 Werner 克隆信道。任取 $\\psi\\in\\mathcal P(\\rho)$，以 $dU$ 表示归一化 Haar 测度，该信道在允许输入上的作用为\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\\n\\Phi_{\\mathrm{PC}}(\\rho^{\\otimes n})\n  &=\\frac{\\binom{dr+n-1}{n}}{\\binom{dr+m-1}{m}}\\,\n       S_m\\bigl(Q_n(\\rho)\\otimes I_{H^{\\otimes(m-n)}}\\bigr)S_m .\n\\end{aligned}\n$$\n\n对所有满足条件的 $d,r,n,m$ 及所有可行信道 $\\Phi$，纯化后克隆能否使全站点最坏情形不保真度风险达到最小值？能否使单站点最坏情形不保真度风险达到最小值？\n$$\nR_{\\mathrm{all}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{all}}(\\Phi)\n\\qquad\\text{且}\\qquad\nR_{\\mathrm{one}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{one}}(\\Phi).\n$$",
+          "title": "Li–Theil–Harrow–Chuang 的纯化后克隆最优性猜想",
+          "value": "猜想把两个量子信道的复合与所有输出具有全对称支撑的信道作比较，询问输出份数多于输入份数时，这个复合信道能否使联合输出和单站点的最坏情形失真均达到最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhaoyi Li",
+          "Elias Theil",
+          "Aram W. Harrow",
+          "Isaac Chuang"
+        ],
+        "locator": "An Exponential Sample-Complexity Advantage for Coherent Quantum Inference, arXiv:2605.21457v2. Supplement, Section S3 A, printed pages 8–9, the unnumbered conjecture immediately after equation (S35). See main-text equation (7), Supplement equations (S12)–(S13) and (S34)–(S38), and Theorem S3.1.",
+        "path": "README.md",
+        "prior_credit": "Zhaoyi Li, Elias Theil, Aram W. Harrow, and Isaac Chuang posed the conjecture. Tang, Wright, and Zhandry supplied the random-purification channel and Werner supplied the universal cloner. The Trureturing contributors proved the one-site counterexample for one input and two outputs, which refutes joint optimality on the two criteria. The all-site inequality is a separate branch of the claim.",
+        "revision": "6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
+        "sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc"
+      },
+      "state": "preparing",
+      "target_digest": "b83e4520edec611a545eb4cbf2702aa9a4c893476936ed1ef225462537e78568"
+    }
+  }
 }
