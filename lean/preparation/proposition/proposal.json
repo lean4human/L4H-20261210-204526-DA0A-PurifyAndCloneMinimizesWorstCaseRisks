@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "“This channel is optimal for $m\\le n$ (see Ref. [S2]), and we conjecture that it is also optimal for $m>n$.”\n\nFix positive integers $d,r,n,m$ with $n<m$. Write $A=\\mathbb C^d$, $E=\\mathbb C^r$, and $H=A\\otimes E$. Let $X_{d,r}$ be the density operators on $A$ of rank at most $r$. For $\\rho\\in X_{d,r}$, let $\\mathcal P(\\rho)$ be the pure density operators on $H$ with environment partial trace $\\rho$. The joint target set is $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$.",
+      "id": "strict-cloning-regime",
+      "lean_fragment": "    ∀ (d r n m : ℕ), 0 < d → 0 < r → 0 < n → ∀ h : n < m,\n      let Square (α : Type) := Matrix α α ℂ\n      let A := Fin d\n      let E := Fin r\n      let H := A × E\n      let Input := Fin n → A\n      let PurifiedInput := Fin n → H\n      let Output := Fin m → H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix positive integers $d,r,n,m$ with $n<m$. Write $A=\\mathbb C^d$, $E=\\mathbb C^r$, and $H=A\\otimes E$. Let $X_{d,r}$ be the density operators on $A$ of rank at most $r$. For $\\rho\\in X_{d,r}$, let $\\mathcal P(\\rho)$ be the pure density operators on $H$ with environment partial trace $\\rho$. The joint target set is $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$.",
+      "id": "rank-bounded-density-and-purifications",
+      "lean_fragment": "      let isDensity {α : Type} [Fintype α] [DecidableEq α] (X : Square α) : Prop :=\n        Matrix.PosSemidef X ∧ Matrix.trace X = 1\n      let inputStates : Set (Square A) :=\n        {ρ | isDensity ρ ∧ Matrix.rank ρ ≤ r}\n      let tensorPower {α : Type} (k : ℕ) (X : Square α) :\n          Square (Fin k → α) :=\n        fun a b => ∏ i : Fin k, X (a i) (b i)\n      let purifications (ρ : Square A) : Set (Square H) :=\n        {ψ | isDensity ψ ∧ Matrix.rank ψ = 1 ∧\n          (fun a b : A => ∑ e : E, ψ (a, e) (b, e)) = ρ}\n      let jointTargets (k : ℕ) (ρ : Square A) : Set (Square (Fin k → H)) :=\n        convexHull ℝ (tensorPower k '' purifications ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nF(\\gamma,\\sigma)\n  &=\\left(\\operatorname{Tr}\\sqrt{\\sqrt{\\gamma}\\,\\sigma\\,\\sqrt{\\gamma}}\\right)^2,\\\\\nR_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\",
+      "id": "squared-fidelity-and-joint-loss",
+      "lean_fragment": "      let squaredFidelity {α : Type} [Fintype α] [DecidableEq α]\n          (X Y : Square α) : ℝ :=\n        (Matrix.trace (CFC.sqrt (CFC.sqrt X * Y * CFC.sqrt X))).re ^ 2\n      let marginal (Ξ : Square Output) (i : Fin m) : Square H :=\n        fun a b => ∑ x : Output, if x i = a then Ξ x (Function.update x i b) else 0\n      let allSiteLoss (ρ : Square A) (Ξ : Square Output) : EReal :=\n        ⨅ Γ : jointTargets m ρ, ((1 - squaredFidelity Γ.val Ξ : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].",
+      "id": "full-site-marginal-and-common-target",
+      "lean_fragment": "      let marginal (Ξ : Square Output) (i : Fin m) : Square H :=\n        fun a b => ∑ x : Output, if x i = a then Ξ x (Function.update x i b) else 0\n      let allSiteLoss (ρ : Square A) (Ξ : Square Output) : EReal :=\n        ⨅ Γ : jointTargets m ρ, ((1 - squaredFidelity Γ.val Ξ : ℝ) : EReal)\n      let oneSiteLoss (ρ : Square A) (Ξ : Square Output) : EReal :=\n        ⨅ γ : convexHull ℝ (purifications ρ),\n          ⨆ i : Fin m, ((1 - squaredFidelity γ.val (marginal Ξ i) : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\\nR_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].",
+      "id": "worst-case-input-aggregation",
+      "lean_fragment": "      let worstCaseRisk (loss : Square A → Square Output → EReal)\n          (output : Square A → Square Output) : EReal :=\n        ⨆ ρ : inputStates, loss ρ.val (output ρ.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_m$ be the orthogonal projector onto $\\operatorname{Sym}^m(H)$. Equation (S35) first applies random purification and then Werner's cloner. For any $\\psi\\in\\mathcal P(\\rho)$, with normalized Haar measure $dU$, it acts on the permitted inputs by\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\",
+      "id": "normalized-haar-random-purification",
+      "lean_fragment": "      -- The Haar average is the unique invariant point in this orbit's convex hull.\n      let isRandomPurification (ρ : Square A) (Y : Square PurifiedInput) : Prop :=\n        Y ∈ jointTargets n ρ ∧\n        ∀ U : Square E, Matrix.conjTranspose U * U = 1 →\n          let action : Square H :=\n            fun a b => if a.1 = b.1 then U a.2 b.2 else 0\n          let V : Square PurifiedInput := tensorPower n action\n          V * Y * Matrix.conjTranspose V = Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_m$ be the orthogonal projector onto $\\operatorname{Sym}^m(H)$. Equation (S35) first applies random purification and then Werner's cloner. For any $\\psi\\in\\mathcal P(\\rho)$, with normalized Haar measure $dU$, it acts on the permitted inputs by\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\\n\\Phi_{\\mathrm{PC}}(\\rho^{\\otimes n})\n  &=\\frac{\\binom{dr+n-1}{n}}{\\binom{dr+m-1}{m}}\\,\n       S_m\\bigl(Q_n(\\rho)\\otimes I_{H^{\\otimes(m-n)}}\\bigr)S_m .\n\\end{aligned}\n$$",
+      "id": "werner-channel-and-symmetric-projector",
+      "lean_fragment": "      let S : Square Output :=\n        fun a b => (Nat.factorial m : ℂ)⁻¹ *\n          (∑ π : Equiv.Perm (Fin m), if (∀ i : Fin m, a (π i) = b i) then 1 else 0)\n      let inputSlot : Fin n → Fin m := Fin.castLE (Nat.le_of_lt h)\n      let appendIdentity (Y : Square PurifiedInput) : Square Output :=\n        fun a b =>\n          if (∀ j : Fin m, n ≤ j.val → a j = b j) then\n            Y (fun i => a (inputSlot i)) (fun i => b (inputSlot i))\n          else 0\n      let symDim (k : ℕ) := Nat.choose (d * r + k - 1) k\n      let clone (Y : Square PurifiedInput) : Square Output :=\n        ((symDim n : ℂ) / (symDim m : ℂ)) • (S * appendIdentity Y * S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The copy counts satisfy $1\\le n<m$, and the system and environment dimensions $d,r$ are positive. The competitor $\\Phi$ is a completely positive trace-preserving linear map from operators on $A^{\\otimes n}$ to operators on $H^{\\otimes m}$. For every $\\rho\\in X_{d,r}$, its output satisfies\n$$\nS_m\\Phi(\\rho^{\\otimes n})S_m=\\Phi(\\rho^{\\otimes n}).\n$$",
+      "id": "cptp-and-symmetric-support",
+      "lean_fragment": "      -- The Choi matrix uses the output index followed by the input index.\n      let channelOutput (J : Square (Output × Input)) (X : Square Input) : Square Output :=\n        fun a b => ∑ i : Input, ∑ j : Input, J (a, i) (b, j) * X i j\n      let isAdmissible (J : Square (Output × Input)) : Prop :=\n        Matrix.PosSemidef J ∧\n        (∀ i j : Input, (∑ a : Output, J (a, i) (a, j)) = (if i = j then 1 else 0)) ∧\n        ∀ ρ ∈ inputStates,\n          let Ξ := channelOutput J (tensorPower n ρ)\n          S * Ξ * S = Ξ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all such $d,r,n,m$ and every admissible $\\Phi$, does purify-and-clone minimize the all-site worst-case infidelity risk? Does it minimize the one-site worst-case infidelity risk?\n$$\nR_{\\mathrm{all}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{all}}(\\Phi)\n\\qquad\\text{and}\\qquad\nR_{\\mathrm{one}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{one}}(\\Phi).\n$$",
+      "id": "joint-optimality-comparisons",
+      "lean_fragment": "      ∃ P : Square A → Square PurifiedInput,\n        (∀ ρ ∈ inputStates, isRandomPurification ρ (P ρ)) ∧\n        (let pc : Square A → Square Output := fun ρ => clone (P ρ)\n         let optimal (loss : Square A → Square Output → EReal) : Prop :=\n           ∀ J : Square (Output × Input), isAdmissible J →\n             worstCaseRisk loss pc ≤\n               worstCaseRisk loss (fun ρ => channelOutput J (tensorPower n ρ))\n         optimal allSiteLoss ∧ optimal oneSiteLoss)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
+  "reading": {
+    "en": {
+      "contribution": "The formulation makes both worst-case squared-infidelity criteria explicit. It combines a whole-output comparison with a site comparison that chooses one target for all sites before maximizing over sites.",
+      "credit": "Zhaoyi Li, Elias Theil, Aram W. Harrow and Isaac Chuang posed the conjecture. Tang, Wright and Zhandry supplied random purification and Werner supplied the cloner. Trureturing contributors gave the one-site counterexample for one input and two outputs.",
+      "motivation": "Random purification and universal cloning give a concrete coherent channel whose risks can be compared with those of arbitrary admissible channels in the strict copy-expansion regime.",
+      "statement": "“This channel is optimal for $m\\le n$ (see Ref. [S2]), and we conjecture that it is also optimal for $m>n$.”\n\nFix positive integers $d,r,n,m$ with $n<m$. Write $A=\\mathbb C^d$, $E=\\mathbb C^r$, and $H=A\\otimes E$. Let $X_{d,r}$ be the density operators on $A$ of rank at most $r$. For $\\rho\\in X_{d,r}$, let $\\mathcal P(\\rho)$ be the pure density operators on $H$ with environment partial trace $\\rho$. The joint target set is $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$.\n\nFor a channel $\\Phi$, let $\\Xi_i^\\Phi(\\rho)$ denote the marginal on the full $i$-th site $H$ of $\\Phi(\\rho^{\\otimes n})$. The two worst-case infidelity risks are\n$$\n\\begin{aligned}\nF(\\gamma,\\sigma)\n  &=\\left(\\operatorname{Tr}\\sqrt{\\sqrt{\\gamma}\\,\\sigma\\,\\sqrt{\\gamma}}\\right)^2,\\\\\nR_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\\nR_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].\n\\end{aligned}\n$$\n\nLet $S_m$ be the orthogonal projector onto $\\operatorname{Sym}^m(H)$. Equation (S35) first applies random purification and then Werner's cloner. For any $\\psi\\in\\mathcal P(\\rho)$, with normalized Haar measure $dU$, it acts on the permitted inputs by\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\\n\\Phi_{\\mathrm{PC}}(\\rho^{\\otimes n})\n  &=\\frac{\\binom{dr+n-1}{n}}{\\binom{dr+m-1}{m}}\\,\n       S_m\\bigl(Q_n(\\rho)\\otimes I_{H^{\\otimes(m-n)}}\\bigr)S_m .\n\\end{aligned}\n$$\n\nFor all such $d,r,n,m$ and every admissible $\\Phi$, does purify-and-clone minimize the all-site worst-case infidelity risk? Does it minimize the one-site worst-case infidelity risk?\n$$\nR_{\\mathrm{all}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{all}}(\\Phi)\n\\qquad\\text{and}\\qquad\nR_{\\mathrm{one}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{one}}(\\Phi).\n$$",
+      "title": "Li–Theil–Harrow–Chuang conjecture on purify-and-clone optimality"
+    },
+    "zh": {
+      "contribution": "形式化将平方保真度定义的全站点与单站点两种最坏情形风险写入同一命题。单站点对所有站点共用一个目标态，再取站点最大损失。",
+      "credit": "原猜想由 Zhaoyi Li、Elias Theil、Aram W. Harrow 与 Isaac Chuang 提出。Tang、Wright 与 Zhandry 给出随机纯化信道，Werner 给出通用克隆信道。Trureturing 贡献者给出一份输入、两份输出时的单站点反例。",
+      "motivation": "随机纯化与通用量子克隆给出一个具体的相干信道，可以在输出拷贝数严格多于输入拷贝数时与所有可行信道比较。",
+      "statement": "原文猜想译为「当 $m\\le n$ 时，此信道是最优的（见参考文献 [S2]），我们猜想当 $m>n$ 时它也最优。」\n\n设 $d,r,n,m$ 为正整数，且 $n<m$。记 $A=\\mathbb C^d$、$E=\\mathbb C^r$、$H=A\\otimes E$。令 $X_{d,r}$ 为 $A$ 上秩至多为 $r$ 的密度算子的集合。对 $\\rho\\in X_{d,r}$，记 $\\mathcal P(\\rho)$ 为 $H$ 上所有对环境取偏迹后等于 $\\rho$ 的纯态密度算子。联合目标集为 $\\mathcal C_m(\\rho)=\\operatorname{conv}\\{\\psi^{\\otimes m}:\\psi\\in\\mathcal P(\\rho)\\}$。\n\n对信道 $\\Phi$，记 $\\Xi_i^\\Phi(\\rho)$ 为 $\\Phi(\\rho^{\\otimes n})$ 在第 $i$ 个完整站点 $H$ 上的边缘态。用下式定义两种最坏情形失真风险。\n$$\n\\begin{aligned}\nF(\\gamma,\\sigma)\n  &=\\left(\\operatorname{Tr}\\sqrt{\\sqrt{\\gamma}\\,\\sigma\\,\\sqrt{\\gamma}}\\right)^2,\\\\\nR_{\\mathrm{all}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\Gamma\\in\\mathcal C_m(\\rho)}\n    \\bigl[1-F\\bigl(\\Gamma,\\Phi(\\rho^{\\otimes n})\\bigr)\\bigr],\\\\\nR_{\\mathrm{one}}(\\Phi)\n  &=\\sup_{\\rho\\in X_{d,r}}\\inf_{\\gamma\\in\\operatorname{conv}\\mathcal P(\\rho)}\n    \\max_{1\\le i\\le m}\\bigl[1-F\\bigl(\\gamma,\\Xi_i^\\Phi(\\rho)\\bigr)\\bigr].\n\\end{aligned}\n$$\n\n令 $S_m$ 为到 $\\operatorname{Sym}^m(H)$ 的正交投影。式（S35）先实施随机纯化，再施加 Werner 克隆信道。任取 $\\psi\\in\\mathcal P(\\rho)$，以 $dU$ 表示归一化 Haar 测度，该信道在允许输入上的作用为\n$$\n\\begin{aligned}\nQ_n(\\rho)\n  &=\\int_{\\mathrm U(r)}(I_A\\otimes U)^{\\otimes n}\\,\n       \\psi^{\\otimes n}\\,(I_A\\otimes U^\\dagger)^{\\otimes n}\\,dU,\\\\\n\\Phi_{\\mathrm{PC}}(\\rho^{\\otimes n})\n  &=\\frac{\\binom{dr+n-1}{n}}{\\binom{dr+m-1}{m}}\\,\n       S_m\\bigl(Q_n(\\rho)\\otimes I_{H^{\\otimes(m-n)}}\\bigr)S_m .\n\\end{aligned}\n$$\n\n对所有满足条件的 $d,r,n,m$ 及所有可行信道 $\\Phi$，纯化后克隆能否使全站点最坏情形不保真度风险达到最小值？能否使单站点最坏情形不保真度风险达到最小值？\n$$\nR_{\\mathrm{all}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{all}}(\\Phi)\n\\qquad\\text{且}\\qquad\nR_{\\mathrm{one}}(\\Phi_{\\mathrm{PC}})\\le R_{\\mathrm{one}}(\\Phi).\n$$",
+      "title": "Li–Theil–Harrow–Chuang 的纯化后克隆最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204526-DA0A-PurifyAndCloneMinimizesWorstCaseRisks",
+  "review_scope": {
+    "boundary_cases": "The range n<m includes n=1,m=2 and excludes the m≤n known regime. For r≥d the rank constraint admits every density state on the system.",
+    "correspondence": {
+      "conclusion": "For each of the two worst-case squared-infidelity functionals, the benchmark risk is asserted to be at most the risk of every competitor.",
+      "correspondence": "The rank and partial trace encode (S34), the invariant orbit hull and finite Werner formula encode (S35) and (S37c)–(S38), and EReal infima and suprema encode (7), (S12) and (S13).",
+      "definitions": "The target uses rank-bounded density states, all pure extensions with fixed environment marginal, their tensor-power convex hulls, and the random-purification orbit average followed by Werner cloning.",
+      "hypotheses": "The dimensions and input count are positive and the number of outputs exceeds the number of inputs. Competitors are CPTP with support in the symmetric output subspace on all permitted inputs.",
+      "reviewer": "site-review-OAuYersQq_akI1mIkZ3mKagIJX8Snl8J7payaYd0cbA",
+      "scope": "Equations (S12)–(S13) and Theorem S3.1 support making the two worst-case infidelity criteria explicit. The original conjecture uses unqualified optimality. The separate prior-dependent (8) supplies context for average risk.",
+      "source_statement": "The unnumbered conjecture of arXiv:2605.21457v2 is the sentence after (S35) in §S3 A, at the break between PDF pages 14 and 15, asserting optimality for m>n."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the channel and loss encodings locally. Its interpretation uses finite-dimensional Choi correspondence, Haar averaging, and the symmetric-tensor form of the Werner cloner.",
+    "domains": "The system and environment bases have sizes d and r. The input has n copies of the system. Each of the m output sites retains the system and environment.",
+    "nonvacuity": "A pure density is available for every positive d. Every allowed input has a purification, every orbit has its Haar average, and a symmetric replacement channel witnesses admissibility.",
+    "preparer": "site-publication-6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
+    "reviewer": "site-review-OAuYersQq_akI1mIkZ3mKagIJX8Snl8J7payaYd0cbA",
+    "source_sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc",
+    "target_digest": "b83e4520edec611a545eb4cbf2702aa9a4c893476936ed1ef225462537e78568"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhaoyi Li",
+      "Elias Theil",
+      "Aram W. Harrow",
+      "Isaac Chuang"
+    ],
+    "locator": "An Exponential Sample-Complexity Advantage for Coherent Quantum Inference, arXiv:2605.21457v2. Supplement, Section S3 A, printed pages 8–9, the unnumbered conjecture immediately after equation (S35). See main-text equation (7), Supplement equations (S12)–(S13) and (S34)–(S38), and Theorem S3.1.",
+    "path": "README.md",
+    "prior_credit": "Zhaoyi Li, Elias Theil, Aram W. Harrow, and Isaac Chuang posed the conjecture. Tang, Wright, and Zhandry supplied the random-purification channel and Werner supplied the universal cloner. The Trureturing contributors proved the one-site counterexample for one input and two outputs, which refutes joint optimality on the two criteria. The all-site inequality is a separate branch of the claim.",
+    "revision": "6531af25e02a8ec990c7d8a9d67fc86c86cca35d",
+    "sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc"
+  },
+  "source_digest": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc",
+  "sources": {
+    "README.md": {
+      "sha256": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (d r n m : ℕ), 0 < d → 0 < r → 0 < n → ∀ h : n < m,\n      let Square (α : Type) := Matrix α α ℂ\n      let A := Fin d\n      let E := Fin r\n      let H := A × E\n      let Input := Fin n → A\n      let PurifiedInput := Fin n → H\n      let Output := Fin m → H\n      let isDensity {α : Type} [Fintype α] [DecidableEq α] (X : Square α) : Prop :=\n        Matrix.PosSemidef X ∧ Matrix.trace X = 1\n      let inputStates : Set (Square A) :=\n        {ρ | isDensity ρ ∧ Matrix.rank ρ ≤ r}\n      let tensorPower {α : Type} (k : ℕ) (X : Square α) :\n          Square (Fin k → α) :=\n        fun a b => ∏ i : Fin k, X (a i) (b i)\n      let purifications (ρ : Square A) : Set (Square H) :=\n        {ψ | isDensity ψ ∧ Matrix.rank ψ = 1 ∧\n          (fun a b : A => ∑ e : E, ψ (a, e) (b, e)) = ρ}\n      let jointTargets (k : ℕ) (ρ : Square A) : Set (Square (Fin k → H)) :=\n        convexHull ℝ (tensorPower k '' purifications ρ)\n      -- The Haar average is the unique invariant point in this orbit's convex hull.\n      let isRandomPurification (ρ : Square A) (Y : Square PurifiedInput) : Prop :=\n        Y ∈ jointTargets n ρ ∧\n        ∀ U : Square E, Matrix.conjTranspose U * U = 1 →\n          let action : Square H :=\n            fun a b => if a.1 = b.1 then U a.2 b.2 else 0\n          let V : Square PurifiedInput := tensorPower n action\n          V * Y * Matrix.conjTranspose V = Y\n      let S : Square Output :=\n        fun a b => (Nat.factorial m : ℂ)⁻¹ *\n          (∑ π : Equiv.Perm (Fin m), if (∀ i : Fin m, a (π i) = b i) then 1 else 0)\n      let inputSlot : Fin n → Fin m := Fin.castLE (Nat.le_of_lt h)\n      let appendIdentity (Y : Square PurifiedInput) : Square Output :=\n        fun a b =>\n          if (∀ j : Fin m, n ≤ j.val → a j = b j) then\n            Y (fun i => a (inputSlot i)) (fun i => b (inputSlot i))\n          else 0\n      let symDim (k : ℕ) := Nat.choose (d * r + k - 1) k\n      let clone (Y : Square PurifiedInput) : Square Output :=\n        ((symDim n : ℂ) / (symDim m : ℂ)) • (S * appendIdentity Y * S)\n      -- The Choi matrix uses the output index followed by the input index.\n      let channelOutput (J : Square (Output × Input)) (X : Square Input) : Square Output :=\n        fun a b => ∑ i : Input, ∑ j : Input, J (a, i) (b, j) * X i j\n      let isAdmissible (J : Square (Output × Input)) : Prop :=\n        Matrix.PosSemidef J ∧\n        (∀ i j : Input, (∑ a : Output, J (a, i) (a, j)) = (if i = j then 1 else 0)) ∧\n        ∀ ρ ∈ inputStates,\n          let Ξ := channelOutput J (tensorPower n ρ)\n          S * Ξ * S = Ξ\n      let squaredFidelity {α : Type} [Fintype α] [DecidableEq α]\n          (X Y : Square α) : ℝ :=\n        (Matrix.trace (CFC.sqrt (CFC.sqrt X * Y * CFC.sqrt X))).re ^ 2\n      let marginal (Ξ : Square Output) (i : Fin m) : Square H :=\n        fun a b => ∑ x : Output, if x i = a then Ξ x (Function.update x i b) else 0\n      let allSiteLoss (ρ : Square A) (Ξ : Square Output) : EReal :=\n        ⨅ Γ : jointTargets m ρ, ((1 - squaredFidelity Γ.val Ξ : ℝ) : EReal)\n      let oneSiteLoss (ρ : Square A) (Ξ : Square Output) : EReal :=\n        ⨅ γ : convexHull ℝ (purifications ρ),\n          ⨆ i : Fin m, ((1 - squaredFidelity γ.val (marginal Ξ i) : ℝ) : EReal)\n      let worstCaseRisk (loss : Square A → Square Output → EReal)\n          (output : Square A → Square Output) : EReal :=\n        ⨆ ρ : inputStates, loss ρ.val (output ρ.val)\n      ∃ P : Square A → Square PurifiedInput,\n        (∀ ρ ∈ inputStates, isRandomPurification ρ (P ρ)) ∧\n        (let pc : Square A → Square Output := fun ρ => clone (P ρ)\n         let optimal (loss : Square A → Square Output → EReal) : Prop :=\n           ∀ J : Square (Output × Input), isAdmissible J →\n             worstCaseRisk loss pc ≤\n               worstCaseRisk loss (fun ρ => channelOutput J (tensorPower n ρ))\n         optimal allSiteLoss ∧ optimal oneSiteLoss)\n",
+    "state": "preparing",
+    "target_digest": "b83e4520edec611a545eb4cbf2702aa9a4c893476936ed1ef225462537e78568"
+  },
+  "target_id": "proposition"
+}

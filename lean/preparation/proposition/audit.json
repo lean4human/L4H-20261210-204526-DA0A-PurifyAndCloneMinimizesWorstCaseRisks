@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The stated known regime m≤n remains in the quotation. The quantified branch includes n=1,m=2 and all positive dimensions.",
+      "clause": "strict-cloning-regime",
+      "conclusion": "The strict comparison n<m selects the conjectured branch of (S35), with the copy index types fixing the domains of the subsequent maps.",
+      "definitions": "The three basis types Fin d, Fin r and their product represent the input system, the purification environment and a complete output site.",
+      "dependencies": "The parameter types use natural numbers and finite product and function types from the imported Mathlib environment.",
+      "hypotheses": "The rank constraint on density inputs is specified in the next clause. Section S3 A takes the environment dimension r and assumes only rank at most r.",
+      "nonvacuity": "For instance d=r=2,n=1,m=2 instantiates the quantified parameters, and every positive d supplies a rank-one input density.",
+      "quantifiers": "The outer universal quantifier ranges over positive natural dimensions d and r and positive natural n with m strictly greater than n.",
+      "scope_and_credit": "Li, Theil, Harrow and Chuang state the conjecture in Supplement §S3 A after (S35), across PDF pages 14–15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=1 the input is rank one. For r≥d every input density satisfies the rank bound, and a convex hull of one-copy purifications yields the site targets.",
+      "clause": "rank-bounded-density-and-purifications",
+      "conclusion": "The Lean input domain and joint targets coincide with X and C(ρ) of §S3 A, using projectors to represent pure densities.",
+      "definitions": "Density means positive semidefinite and trace one. Purity adds rank one, entrywise summation gives the environment partial trace, and jointTargets takes the real convex hull of tensor powers.",
+      "dependencies": "The matrix trace, rank, positive-semidefinite predicate and real convex hull are mathematical definitions from Mathlib used in the local encodings.",
+      "hypotheses": "The input density rank bound is inclusive. The tensor factors use the same pure extension in every copy, as required by (S34).",
+      "nonvacuity": "A purification exists for each input by the spectral decomposition and rank bound. Its tensor power is an element of the corresponding joint target set.",
+      "quantifiers": "For each allowed input ρ the target set contains tensor powers of every pure state whose environment marginal equals ρ.",
+      "scope_and_credit": "Equation (S34) and the preceding text of §S3 A on PDF page 14 give the domain and target family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root and squared trace apply to singular density matrices as well as to full-rank densities.",
+      "clause": "squared-fidelity-and-joint-loss",
+      "conclusion": "The quantity under the infimum is one minus squared fidelity, so the inequality later in the proposition compares losses in the minimizing direction.",
+      "definitions": "The positive square roots implement the Uhlmann expression and the square is taken after the real trace. On density inputs the trace is real.",
+      "dependencies": "The matrix positive square root is expressed by CFC.sqrt, followed by matrix trace, real part, squaring and the EReal inclusion.",
+      "hypotheses": "The argument to the loss is a state on the full m-site output. The joint comparison uses the convex hull of the m-copy pure targets.",
+      "nonvacuity": "The joint target is nonempty by purification and contains density matrices. Both arguments to F are states on the same finite-dimensional space.",
+      "quantifiers": "For a fixed input and joint output the infimum ranges over all joint targets Γ, and the outer worst-case operation is addressed in its own clause.",
+      "scope_and_credit": "The all-site infimum is (S12). The squared convention agrees with (S37a)–(S37b), the pure-target trace in (S65) and the overlap square in (S121).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin m is finite and nonempty in the given copy-count range, so its EReal supremum agrees with the maximum in the manuscript.",
+      "clause": "full-site-marginal-and-common-target",
+      "conclusion": "The expression is precisely an infimum of the maximum squared-infidelity loss, matching the order written in (S13).",
+      "definitions": "The matrix sum fixes the row coordinate at the retained site and updates just that site in the column index. It traces out every other site while retaining its entire system-environment pair.",
+      "dependencies": "Function.update handles the selected coordinate in the output basis and the lattice operations on EReal express the infimum and site maximum.",
+      "hypotheses": "The output has m positive sites and each site has the same type H. The target depends on the input state and is common to all sites.",
+      "nonvacuity": "Each one-copy purification lies in its target convex hull and all site marginals of a CPTP output are density operators.",
+      "quantifiers": "The infimum chooses a single target γ from the convex hull of pure extensions before the maximum over all m sites.",
+      "scope_and_credit": "Equation (S13) is on Supplement PDF page 9. The same criterion is used in the cited Trureturing refutation at one input and two outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure input belongs to the domain even on the smallest positive dimensions, so empty-domain suprema play no role.",
+      "clause": "worst-case-input-aggregation",
+      "conclusion": "Equation (7) applies the same worst-case aggregation to the joint and the single-site losses from the paper.",
+      "definitions": "The subtype of inputStates conveys the density and rank assumptions, and the pointwise loss is evaluated on the output attached to that input.",
+      "dependencies": "The complete lattice EReal represents suprema without requiring any finiteness or attainment hypothesis on the set of inputs.",
+      "hypotheses": "The output functions used later evaluate either the benchmark or the competitor on the permitted input family of n identical copies.",
+      "nonvacuity": "For legitimate channels and nonempty target families the losses lie in the interval from zero to one, so the risk is finite.",
+      "quantifiers": "The supremum ranges over the complete rank-bounded density domain, independently for each risk and for each output function.",
+      "scope_and_credit": "Main-text (7) defines the worst-case risk. The separate prior-dependent average in (8) needs a choice of prior.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the environment is one-dimensional its unitary phases cancel under conjugation, so the same invariant-point description applies.",
+      "clause": "normalized-haar-random-purification",
+      "conclusion": "The n-copy orbit hull has exactly one invariant point. The normalized Haar average gives it because every orbit point has the same average and averaging fixes any invariant convex combination.",
+      "definitions": "The condition U†U=I characterizes unitaries for these square matrices. The environment action I⊗U is lifted to n copies before conjugation.",
+      "dependencies": "The encoding uses finite-dimensional unitary action, compact orbit convexity and the normalized Haar identity on the compact unitary group.",
+      "hypotheses": "Pure extensions of a fixed density with rank at most r differ by an environment unitary, since the Schmidt support isometries extend to the whole environment.",
+      "nonvacuity": "The orbit is compact in finite dimension, so its convex hull is compact and contains the normalized Haar average. A choice for each input gives the function P in the target.",
+      "quantifiers": "The random output is specified separately for every allowed ρ and its invariance quantifies over every environment unitary.",
+      "scope_and_credit": "The random purification is due to Tang, Wright and Zhandry as cited in §S3 A. Equations (S37c) and (S38) explicitly identify its action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas also apply when dr=1, in which case the identity and the symmetric projector act on a one-dimensional space.",
+      "clause": "werner-channel-and-symmetric-projector",
+      "conclusion": "The scalar is dim Sym^n(H) divided by dim Sym^m(H) and the result applies the m-site projector on both sides of the tensor product, as in Werner cloning.",
+      "definitions": "The average of all copy permutations is the orthogonal symmetric projector. appendIdentity appends the identity on the last m−n sites and symDim gives the corresponding symmetric power dimension.",
+      "dependencies": "The group-average entries, natural binomial coefficients and initial-segment embedding give the finite-matrix Werner formula cited by (S35).",
+      "hypotheses": "The Haar-averaged input is supported in the symmetric n-site subspace. Positivity of dr makes the symmetric m-site dimension denominator positive.",
+      "nonvacuity": "The existence of the Haar-averaged input and the strictly positive dimension ratio make the benchmark well-defined on the whole allowed family.",
+      "quantifiers": "At each positive dimension dr and fixed n<m the cloner acts on the n-site Haar-averaged density with output on m complete sites.",
+      "scope_and_credit": "Equation (S35) composes the channel cited as [S2] with Werner’s cloner [S6]. The source uses the dimension dr of the combined site.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support equation uses both projectors for every permitted input, which distinguishes symmetric-subspace support from mere invariance under conjugation by swaps.",
+      "clause": "cptp-and-symmetric-support",
+      "conclusion": "The equality SΞS=Ξ expresses support in the totally symmetric subspace, giving the class of admissible competitors in §S3 A.",
+      "definitions": "The convention uses J[(a,i),(b,j)]=Φ(E_ij)[a,b]. Expanding any input in matrix units yields the displayed sum, and output partial trace gives the identity condition.",
+      "dependencies": "The finite-dimensional Choi correspondence identifies this matrix predicate with the CPTP maps of the prose after summing over the output index.",
+      "hypotheses": "Positive semidefiniteness and the identity partial trace encode complete positivity and trace preservation on the whole input algebra. The support condition is imposed on each rank-bounded input.",
+      "nonvacuity": "The replacement channel X↦Tr(X) times a fixed symmetric product density supplies an admissible competitor for every positive set of dimensions.",
+      "quantifiers": "The competitor is any Choi matrix with the specified positivity and trace, with support checked universally on permitted tensor-power inputs.",
+      "scope_and_credit": "Definition 1 and (6) specify a quantum channel. Supplement §S3 A on PDF page 14 adds the totally symmetric support condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed dimensions and copy counts includes d=r=2 and n=1,m=2. The established zero-risk case m≤n sits outside this quantifier.",
+      "clause": "joint-optimality-comparisons",
+      "conclusion": "Both inequalities put the benchmark risk on the left and the competing risk on the right. They are conjoined for the joint claim.",
+      "definitions": "The benchmark is the composition of clone with the Haar-averaged purification map. The alternatives use the channel output on tensor-power inputs.",
+      "dependencies": "The comparisons use the common EReal risk definition applied to the two distinct loss functionals. Formal transport of the external disproof is a separate proof submission obligation.",
+      "hypotheses": "The only restrictions on a competing channel are its CPTP property and the stated symmetric support on admissible inputs.",
+      "nonvacuity": "Haar outputs exist on each allowed input. The admissible comparison class is nonempty and the risks have real finite values.",
+      "quantifiers": "After fixing dimensions and counts, the same uniquely specified benchmark function is used in both comparisons against every admissible J.",
+      "scope_and_credit": "The original wording leaves optimality unqualified. The immediately following Theorem S3.1 motivates the explicit reading under both infidelity criteria. The fixed Trureturing result refutes the one-site criterion, which suffices to refute their conjunction after transport.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af4ec213b352050c00c4e661c80c928b940b89c0e5bc224e6a24a3de853d7f55",
+  "repository": "lean4human/L4H-20261210-204526-DA0A-PurifyAndCloneMinimizesWorstCaseRisks",
+  "reviewer_operation": "site-review-OAuYersQq_akI1mIkZ3mKagIJX8Snl8J7payaYd0cbA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This review covers the exact conjecture quoted after (S35) in Li, Theil, Harrow and Chuang, arXiv:2605.21457v2, §S3 A. The rank-bounded domain and symmetric support precede (S34). The target sets and normalized Haar purification followed by Werner cloning are specified by (S34)–(S38). Equation (7) and (S12)–(S13) set the outer worst-case supremum and both loss functionals, including a common target before the site maximum. The next theorem uses infidelity and bounds both criteria. Its bounds provide context for the two simultaneous universal optimality comparisons in the manuscript. The frozen Lean proposition preserves both comparisons and their directions. The paper separately gives the earlier-count result and poses independent Outlook questions.",
+  "source_digest": "24b533af7b80c55e978eb2dd2d708ebec8b5777ddb4a38b78a6364f1d989dbcc",
+  "target_id": "proposition"
+}
